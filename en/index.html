@@ -10,6 +10,9 @@
 <meta property="og:image" content="https://iddonaim.github.io/poetiks/s01.webp">
 <link rel="alternate" hreflang="he" href="https://iddonaim.github.io/poetiks/">
 <link rel="alternate" hreflang="en" href="https://iddonaim.github.io/poetiks/en/">
+<link rel="icon" href="https://poetiks.iddonaim.com/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://poetiks.iddonaim.com/apple-touch-icon.png">
+<script>document.documentElement.classList.add('js')</script>
 <style>
   @font-face { font-family:'Assistant'; src:url('../webfonts/assistant-400.woff2') format('woff2'); font-weight:400; font-display:swap; }
   @font-face { font-family:'Assistant'; src:url('../webfonts/assistant-600.woff2') format('woff2'); font-weight:600; font-display:swap; }
@@ -56,8 +59,8 @@
   .duo { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; align-items:start; }
   @media (max-width:700px){ .duo { grid-template-columns:1fr; } }
 
-  .reveal { opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease; }
-  .reveal.in { opacity:1; transform:none; }
+  .js .reveal { opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease; }
+  .js .reveal.in { opacity:1; transform:none; }
 
   /* ---------- product cards ---------- */
   .products { display:grid; grid-template-columns:1fr 1fr; gap:1.4rem; max-width:52rem; margin:2vh auto 0; }
@@ -125,12 +128,30 @@
   .topbar .links { display:flex; gap:1.1rem; align-items:center; }
   .topbar a { pointer-events:auto; color:var(--ink); text-decoration:none; font-weight:600; font-size:.85rem;
               border-bottom:2px solid var(--red); }
+  .topbar a.home { font-weight:800; letter-spacing:.3em; font-size:.8rem; direction:ltr; }
+  footer .credits2 a { color:var(--ink); font-weight:700; text-decoration:none; border-bottom:2px solid var(--red); }
+
+  /* ---------- print: everything visible, no fixed chrome ---------- */
+  @media print {
+    .reveal, .js .reveal { opacity:1 !important; transform:none !important; transition:none !important; }
+    .topbar, .hero .scroll-cue, .demo-wrap .playbtn { display:none !important; }
+    body { font-size:11.5pt; line-height:1.6; }
+    .hero { min-height:0; padding:18vh 0 8vh; }
+    .hero .credits { position:static; margin-top:3rem; }
+    .chapter { padding:0; border-top:none; break-before:page; }
+    .ch-head { margin-bottom:2rem; break-after:avoid; }
+    .flow { gap:1.1rem; }
+    .wide { max-width:100%; }
+    figure, .duo, .products, .card, .stage, .thinker, .three > div, blockquote, .question-block { break-inside:avoid; }
+    a { color:inherit; }
+    footer { padding:3rem 0 0; break-inside:avoid; }
+  }
 </style>
 </head>
 <body>
 
 <div class="topbar">
-  <span>POETIKS</span>
+  <a class="home" href="https://poetiks.iddonaim.com/" title="POETIKS · the project map">POETIKS</a>
   <div class="links">
     <a href="../" lang="he" dir="rtl" title="לגרסה העברית">עברית</a>
     <a href="../deck/">Full presentation →</a>
@@ -395,6 +416,8 @@
   <p class="credits2">
     POETIKS · פה־אתיקה — Final project, 2025–26 · Iddo Naim<br>
     Studio: Arch. Yoram Shilo · Thesis advisor: Dr. Arch. Dikla Yizhar · Azrieli School of Architecture, Tel Aviv University
+  <br>
+    The project map: <a href="https://poetiks.iddonaim.com/" dir="ltr">poetiks.iddonaim.com</a>
   </p>
 </footer>
 

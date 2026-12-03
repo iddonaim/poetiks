@@ -101,7 +101,7 @@ Three inks and a paper: marker red does all the pointing, near-black does all th
 **Headline/Action Font:** Rubik 900 / 700 (sans-serif fallback)
 **Body Font:** Arimo (sans-serif fallback)
 
-All four families are embedded base64 in `fonts.css` — the hub is self-contained and loads no external font network requests.
+All four families are embedded base64 in `fonts.css` — the hub is self-contained and loads no external font network requests. Each family/weight is embedded as two subsets, Hebrew and Latin, and every face in use needs both: until 2026-12 Rubik 700 had only the Hebrew subset, so Latin in labels ("Ask", "HE/EN", "@iddonaim") fell back to the browser's default serif. Every `font-family` also ends in a generic fallback.
 
 **Character:** Loud, compressed display over a plain, legible body — a poster voice and a caption voice. Each family has exactly one job; none substitutes for another.
 
@@ -117,6 +117,8 @@ All four families are embedded base64 in `fonts.css` — the hub is self-contain
 **The Four Voices Rule.** Secular One speaks Hebrew display, Anton speaks Latin display, Rubik shouts headlines and labels actions, Arimo explains. No fifth font, no role-swapping.
 
 **The Quiet English Rule.** English is an aside, never a peer: `lang="en" dir="ltr"`, 11.5px, Faded Ink, last inside the sticker (centered only in the title sticker).
+
+**Exception: the front matter (2026-12).** The title sticker carries one English block at body size, below a hairline: the name, degree, school and year, the project's question, and two link chips (the English text, the slides). It is there for readers who arrive from applications and letters and read English first. Everywhere else the Quiet English Rule holds.
 
 ## Layout
 
@@ -200,4 +202,4 @@ The core unit — one per scroll stop. **Character:** a caption slapped onto the
 - **Don't** round a corner or blur an interface shadow; the only blurred shadow is the map sheet's ambient one.
 - **Don't** use Marker Red as a background wash or body text color — it is the marker (strokes, highlights, actions, hover fills) and nothing else.
 - **Don't** add a second authored motion moment; the marker draw-on is the one. Entrances stay as the standard fade + rise.
-- **Don't** let English text take Hebrew's role — asides stay small, faded, LTR, and last.
+- **Don't** let English text take Hebrew's role — asides stay small, faded, LTR, and last (the title sticker's front matter is the one exception).
