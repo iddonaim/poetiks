@@ -61,6 +61,8 @@ components:
 
 # Design System: POETIKS Hub (פה־אתיקה)
 
+Since 2026-12-03 this hub lives at `/map/` (`hub/map/index.html`). The root `/` is an English landing page (`hub/index.html`): a plain, readable document, not a scroll sequence, built from the same tokens (paper, ink, marker red, white stickers with hard offset shadows) and the same four fonts, with Arimo as the body voice at 17–18px. The rules below are for the map.
+
 ## Overview
 
 **Creative North Star: "The Annotated Map"**

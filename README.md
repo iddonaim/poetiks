@@ -8,7 +8,7 @@ In plain words: can memes be used as design tools? The research question in full
 
 ## Read and try
 
-- **Project site:** [poetiks.iddonaim.com](https://poetiks.iddonaim.com). It is the annotated project map, with Ask POETIKS, which answers questions about the project and cites its sources.
+- **Project site:** [poetiks.iddonaim.com](https://poetiks.iddonaim.com). The English landing page, with the annotated project map at [/map](https://poetiks.iddonaim.com/map/) (Hebrew, with English notes) and Ask POETIKS, which answers questions about the project and cites its sources.
 - **The text, in six chapters:** [English](https://iddonaim.github.io/poetiks/en/) and [Hebrew](https://iddonaim.github.io/poetiks/). The chapters are The Reading, Foundations of the System, The Translation, Nahalat Yitzhak and the System Section, Who Gave the System Its Operations, and What Changes for Architecture.
 - **Slides:** [40 slides with Hebrew narration](https://iddonaim.github.io/poetiks/deck/).
 - **The seventy variation cards:** [poetiks.iddonaim.com/seventy](https://poetiks.iddonaim.com/seventy/).
@@ -17,7 +17,7 @@ In plain words: can memes be used as design tools? The research question in full
 
 ## In this repository
 
-- `hub/` is the project site, served by Vercel at poetiks.iddonaim.com. It is static, and its fonts are embedded.
+- `hub/` is the project site, served by Vercel at poetiks.iddonaim.com: the English landing (`hub/index.html`), the map (`hub/map/`) and the seventy cards (`hub/seventy/`). It is static, and its fonts are embedded.
 - `api/` and `lib/` are Ask POETIKS. It answers from a curated catalogue of the project's code and outputs, with a daily cap.
 - `index.html`, `en/` and `deck/` are the long text and the slides, served by GitHub Pages.
 - `_meta/` holds the site's product brief and design system.

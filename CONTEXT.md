@@ -7,8 +7,8 @@ Last updated 2026-12-03. Read this before changing anything in this repository, 
 Two hosts deploy from `main`:
 
 - **Vercel**, project `cuboid-marketing`. `vercel.json` sets `outputDirectory: "hub"`, so only `hub/` is served as static files; `api/` holds the serverless functions.
-  - https://poetiks.iddonaim.com/ is the custom domain (CNAME at Squarespace DNS to Vercel). It serves the hub (the annotated project map), `/seventy/`, the Ask POETIKS assets under `/ask/` and the endpoint `/api/ask`.
-  - https://cuboid-marketing.vercel.app/ serves the same deployment, byte for byte, with no redirect. **This is the address in the t-shirt QR code.**
+  - https://poetiks.iddonaim.com/ is the custom domain (CNAME at Squarespace DNS to Vercel). Since 2026-12-03 its root is the English landing page (`hub/index.html`); the annotated project map, the Hebrew-first scroll experience, moved to `/map/` (`hub/map/index.html`). It also serves `/seventy/`, the Ask POETIKS assets under `/ask/` and the endpoint `/api/ask`.
+  - https://cuboid-marketing.vercel.app/ serves the same deployment, byte for byte, with no redirect. **This is the address in the t-shirt QR code**, so shirt scanners land on the English landing, with the map one tap away.
 - **GitHub Pages**, from the repository root: https://iddonaim.github.io/poetiks/ (Hebrew long read, six chapters), `/en/` (English), `/deck/` (40 slides, Hebrew narration). Jekyll is on (there is no `.nojekyll`), so folders starting with `_` are not published. Pages also publishes an unintended copy of the hub at `/poetiks/hub/`, whose absolute paths are broken.
 
 Other surfaces, from other repositories: the meme platform at memes.iddonaim.com (Firebase Hosting), Cuboid Studio at cuboidstudio.vercel.app, and the Agency Atlas at poetiks-agency-atlas.iddonaim.chatgpt.site (three diagram plates; it is not the thesis text).
@@ -26,10 +26,10 @@ English-reading academic readers abroad come first; Hebrew stays one tap away. T
 
 ## Phases (from the review of 2026-12-02)
 
-- **Phase 0: protect the link already in inboxes.** Branch `claude/sleepy-clarke-smuezu`, draft PR #11. The preview deployment was checked on 2026-12-03: `/_meta/` returns 404, the favicon serves, and `/api/ask` still answers. Status:
-  - Done on the branch: English front matter on the hub's first screen (name, degree, school, the question, links to the English text and the slides); an English title, description, preview image (`hub/assets/og-poetiks.jpg`), canonical URL and favicons; Rubik 700 Latin subset and generic font fallbacks; hub and long read linked both ways; the hub's "thesis" links now open the long read instead of the atlas, and the atlas keeps a chip in the finale; the long read prints (it was blank after page 2); `_meta/` moved out of the deployed folder; README; Web Analytics script tag.
+- **Phase 0: protect the link already in inboxes.** Merged on 2026-12-03 as PR #11. The preview deployment was checked before merging: `/_meta/` returns 404, the favicon serves, and `/api/ask` still answers. Status:
+  - Done: English front matter on the hub's first screen (name, degree, school, the question, links to the English text and the slides); an English title, description, preview image (`hub/assets/og-poetiks.jpg`), canonical URL and favicons; Rubik 700 Latin subset and generic font fallbacks; hub and long read linked both ways; the hub's "thesis" links now open the long read instead of the atlas, and the atlas keeps a chip in the finale; the long read prints (it was blank after page 2); `_meta/` moved out of the deployed folder; README; Web Analytics script tag.
   - Owner's part: switch on Web Analytics in Vercel (Project, Analytics, Enable). Until then the script request returns 404, which does no harm. Set the repository's About fields on GitHub (cloud sessions can't write repository settings): website https://poetiks.iddonaim.com (it still says cuboid-marketing.vercel.app), and the topics architecture, memes, thesis, computational-design, generative-design and humor.
-- **Phase 1: one domain and the new landing.** English landing at `/`, Hebrew at `/he/`, the map at `/map/`, the long read and slides moved into the Vercel deploy (`/read/`, `/he/read/`, `/deck/`), `/thesis/` with the PDF, and redirects from github.io (meta refresh plus canonical, since Pages can't redirect) and from cuboid-marketing.vercel.app (307). The live audit found all these paths free; `/seventy/`, `/ask/*` and `/api/ask` are in use. Moving the long read means rewriting its relative `../` asset paths and the github.io URLs in its hreflang and og tags.
+- **Phase 1: one domain and the new landing.** Started early, at the owner's request for a working English landing first: PR #11 (Phase 0) is merged, and the English landing at `/` with the map at `/map/` is on the branch. Still to do: Hebrew at `/he/`, the long read and slides moved into the Vercel deploy (`/read/`, `/he/read/`, `/deck/`), `/thesis/` with the PDF, and redirects from github.io (meta refresh plus canonical, since Pages can't redirect) and from cuboid-marketing.vercel.app (307). The live audit found all these paths free; `/seventy/`, `/ask/*` and `/api/ask` are in use. Moving the long read means rewriting its relative `../` asset paths and the github.io URLs in its hreflang and og tags.
 - **Phase 2: accessibility and media.** Captions in both languages, a pause-motion control, landmarks and a skip link, a keyboard-friendly carousel, alt text per language.
 - **Phase 3: portfolio frame and citability.** A shared frame with iddonaim.com, About, CV and research pages, a Zenodo DOI and ORCID, citation tags on `/thesis/`.
 
@@ -48,7 +48,7 @@ English-reading academic readers abroad come first; Hebrew stays one tap away. T
 
 ## Where things are
 
-- `hub/`: the Vercel site. Fonts are embedded in `hub/fonts.css` as Hebrew and Latin subsets per face.
+- `hub/`: the Vercel site. `hub/index.html` is the English landing; `hub/map/` the annotated map; `hub/seventy/` the cards. Fonts are embedded in `hub/fonts.css` as Hebrew and Latin subsets per face. The landing's copy is the owner's own, taken from the English long read (chapters 1 and 6) and the hub's English asides; keep it that way.
 - `_meta/PRODUCT.md`, `_meta/DESIGN.md`: the hub's product brief and design system. They sit outside `hub/` so they aren't served.
 - `index.html`, `en/`, `deck/` and the media files at the root: the GitHub Pages long read and slides.
 - `api/`, `lib/`, `test/`: Ask POETIKS. Answers cite a curated catalogue (`hub/ask/catalogue.json`), with a daily quota kept in Vercel Blob and a usage email to the owner.
