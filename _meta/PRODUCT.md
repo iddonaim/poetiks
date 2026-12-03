@@ -33,6 +33,10 @@ THE SEVENTY) rather than describing them.
 ## Operating Context
 
 - QR routes: hub root + `/x/<doc>` one-pager explainer routes, one per printed document.
+- The t-shirt QR code encodes https://cuboid-marketing.vercel.app/ (read from the shirt
+  mockup, 2026-08-01). The shirts can't be reprinted, so that address must keep working:
+  never rename or delete the Vercel project `cuboid-marketing`, and keep its production
+  domain public. `/x/<doc>` routes do not exist yet (404).
 - Hosting: replaces cuboid-marketing content in the same Vercel project; domain
   poetiks.iddonaim.com (Squarespace DNS, CNAME → cname.vercel-dns.com).
 - Companion surfaces: printed projectbook (DL), 32" screen loop, iPad kiosk running the
