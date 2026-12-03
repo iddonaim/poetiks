@@ -39,7 +39,9 @@ English-reading academic readers abroad come first; Hebrew stays one tap away. T
   - Done: the English landing at `/` and the map at `/map/` (PR #12); the long text and slides served from the domain at `/read/`, `/he/read/` and `/deck/`, with github.io redirecting to them.
   - Still to do: a Hebrew landing at `/he/` (for now "עברית" leads to the map); `/thesis/` with the PDF; whether cuboid-marketing.vercel.app should redirect (a 307) to the domain or keep serving the same site (it serves it today, which also keeps the shirt independent of the domain's renewal).
   - Design decisions wait until the site reaches a decent level (owner, 2026-12-03).
-- **Phase 2: accessibility and media.** Captions in both languages, a pause-motion control, landmarks and a skip link, a keyboard-friendly carousel, alt text per language.
+- **Phase 2: accessibility and media.**
+  - Done (2026-12-03): axe-core (WCAG 2.2 AA plus best practices) reports no violations on `/`, `/map/`, `/read/`, `/he/read/`, `/deck/` and `/seventy/`. That took landmarks on the long texts and slides, a keyboard-reachable carousel on the map, and the decorative wordmark chip hidden from screen readers. `robots.txt` and `sitemap.xml` exist now.
+  - Still to do: captions in both languages, a pause-motion control, and English alt text on the map.
 - **Phase 3: portfolio frame and citability.** A shared frame with iddonaim.com, About, CV and research pages, a Zenodo DOI and ORCID, citation tags on `/thesis/`.
 
 ## Live audit of 2026-12-03 (read-only, external agent)
