@@ -83,6 +83,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
 .btn:hover{color:var(--ink);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--shadow)}
 .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
 .btn.primary,.btn.primary:hover{background:var(--red);color:#fff}
+.btn.live,.btn.live:hover{background:var(--ink);color:#fff}
+.systems{margin-top:26px}
+.systems-label{font-family:'Rubik',sans-serif;font-weight:700;font-size:15px;color:var(--faded)}
+.systems .actions{margin-top:10px}
 /* ---------- the map ---------- */
 .map > a{display:block;position:relative;background:var(--sticker);border:2px solid var(--ink);
   box-shadow:7px 8px 0 var(--shadow);transform:rotate(-1deg);text-decoration:none}
@@ -200,6 +204,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
         <a class="btn" href="#trailer">Watch the trailer</a>
         <a class="btn" href="/map/">Explore the map</a>
       </p>
+      <div class="systems" role="group" aria-labelledby="systems-label">
+        <p id="systems-label" class="systems-label">Try the live systems</p>
+        <p class="actions">
+          <a class="btn live" href="https://cuboidstudio.vercel.app">Cuboid Studio <span aria-hidden="true">↗</span></a>
+          <a class="btn live" href="https://memes.iddonaim.com/">Meme platform <span aria-hidden="true">↗</span></a>
+        </p>
+      </div>
     </div>
     <figure class="map">
       <a href="/map/">
