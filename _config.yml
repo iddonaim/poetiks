@@ -1,0 +1,13 @@
+# GitHub Pages serves only the redirect stubs at index.html, en/ and deck/.
+# The site lives on poetiks.iddonaim.com (Vercel, built from hub/).
+exclude:
+  - hub
+  - api
+  - lib
+  - test
+  - deck/make-audio.py
+  - README.md
+  - CONTEXT.md
+  - package.json
+  - package-lock.json
+  - vercel.json

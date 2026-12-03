@@ -1,18 +1,20 @@
 #!/usr/bin/env python3
-"""Generate one narration mp3 per slide from deck/script.json with ElevenLabs.
+"""Generate one narration mp3 per slide from hub/deck/script.json with ElevenLabs.
 
 Usage (from the repo root):
     ELEVENLABS_API_KEY=... ELEVENLABS_VOICE_ID=... python3 deck/make-audio.py [--only 3,7,12] [--model eleven_v4]
 
-Writes deck/audio/sNN.mp3 and sets "audio": true in deck/script.json so the player
+Writes hub/deck/audio/sNN.mp3 and sets "audio": true in hub/deck/script.json so the player
 uses the files instead of the browser voice. Re-run with --only after editing a line.
 No third-party packages; standard library only.
 """
 import argparse, json, os, sys, time, urllib.request, urllib.error
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SCRIPT = os.path.join(HERE, 'script.json')
-OUT = os.path.join(HERE, 'audio')
+# The slides are served from hub/deck/ (Vercel); this tool stays outside the served folder.
+DECK = os.path.join(os.path.dirname(HERE), 'hub', 'deck')
+SCRIPT = os.path.join(DECK, 'script.json')
+OUT = os.path.join(DECK, 'audio')
 
 def tts(text, key, voice, model):
     url = f'https://api.elevenlabs.io/v1/text-to-speech/{voice}?output_format=mp3_44100_128'
