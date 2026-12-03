@@ -33,6 +33,8 @@ THE SEVENTY) rather than describing them.
 ## Operating Context
 
 - QR routes: hub root + `/x/<doc>` one-pager explainer routes, one per printed document.
+  Since 2026-12-03 the root is an English landing page for academic readers; the hub
+  (the annotated map) lives at `/map/`, one tap from the landing.
 - The t-shirt QR code encodes https://cuboid-marketing.vercel.app/ (read from the shirt
   mockup, 2026-08-01). The shirts can't be reprinted, so that address must keep working:
   never rename or delete the Vercel project `cuboid-marketing`, and keep its production
