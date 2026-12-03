@@ -1,0 +1,55 @@
+# POETIKS web: working context
+
+Last updated 2026-12-03. Read this before changing anything in this repository, and update it as work lands.
+
+## What this repository serves
+
+Two hosts deploy from `main`:
+
+- **Vercel**, project `cuboid-marketing`. `vercel.json` sets `outputDirectory: "hub"`, so only `hub/` is served as static files; `api/` holds the serverless functions.
+  - https://poetiks.iddonaim.com/ is the custom domain (CNAME at Squarespace DNS to Vercel). It serves the hub (the annotated project map), `/seventy/`, the Ask POETIKS assets under `/ask/` and the endpoint `/api/ask`.
+  - https://cuboid-marketing.vercel.app/ serves the same deployment, byte for byte, with no redirect. **This is the address in the t-shirt QR code.**
+- **GitHub Pages**, from the repository root: https://iddonaim.github.io/poetiks/ (Hebrew long read, six chapters), `/en/` (English), `/deck/` (40 slides, Hebrew narration). Jekyll is on (there is no `.nojekyll`), so folders starting with `_` are not published. Pages also publishes an unintended copy of the hub at `/poetiks/hub/`, whose absolute paths are broken.
+
+Other surfaces, from other repositories: the meme platform at memes.iddonaim.com (Firebase Hosting), Cuboid Studio at cuboidstudio.vercel.app, and the Agency Atlas at poetiks-agency-atlas.iddonaim.chatgpt.site (three diagram plates; it is not the thesis text).
+
+## Rules that protect what is already out there
+
+- The t-shirt QR code encodes `https://cuboid-marketing.vercel.app/` (read from the shirt mockup dated 2026-08-01; not yet confirmed by scanning a printed shirt). The shirts can't be reprinted. Never rename or delete the Vercel project, and keep its production `vercel.app` domain public: Deployment Protection is currently "Standard" (`all_except_custom_domains`), which leaves it reachable. If it ever redirects, use a temporary redirect (307) so the target can change later.
+- `https://poetiks.iddonaim.com/` has been sent in emails and letters. Its root must keep working.
+- The domain iddonaim.com is registered at Squarespace Domains and expires 2027-05-15. Auto-renew can't be checked from public records.
+- Hebrew captions on the hub are the owner's own text. Don't rewrite them without the owner's approval (see `_meta/DESIGN.md`).
+
+## Audience
+
+English-reading academic readers abroad come first; Hebrew stays one tap away. The full thesis may be public. It exists in Hebrew only, with no English abstract yet.
+
+## Phases (from the review of 2026-12-02)
+
+- **Phase 0: protect the link already in inboxes.** Branch `claude/sleepy-clarke-smuezu`. Status:
+  - Done on the branch: English front matter on the hub's first screen (name, degree, school, the question, links to the English text and the slides); an English title, description, preview image (`hub/assets/og-poetiks.jpg`), canonical URL and favicons; Rubik 700 Latin subset and generic font fallbacks; hub and long read linked both ways; the hub's "thesis" links now open the long read instead of the atlas, and the atlas keeps a chip in the finale; the long read prints (it was blank after page 2); `_meta/` moved out of the deployed folder; README; Web Analytics script tag.
+  - Owner's part: switch on Web Analytics in Vercel (Project, Analytics, Enable). Until then the script request returns 404, which does no harm.
+- **Phase 1: one domain and the new landing.** English landing at `/`, Hebrew at `/he/`, the map at `/map/`, the long read and slides moved into the Vercel deploy (`/read/`, `/he/read/`, `/deck/`), `/thesis/` with the PDF, and redirects from github.io (meta refresh plus canonical, since Pages can't redirect) and from cuboid-marketing.vercel.app (307). The live audit found all these paths free; `/seventy/`, `/ask/*` and `/api/ask` are in use. Moving the long read means rewriting its relative `../` asset paths and the github.io URLs in its hreflang and og tags.
+- **Phase 2: accessibility and media.** Captions in both languages, a pause-motion control, landmarks and a skip link, a keyboard-friendly carousel, alt text per language.
+- **Phase 3: portfolio frame and citability.** A shared frame with iddonaim.com, About, CV and research pages, a Zenodo DOI and ORCID, citation tags on `/thesis/`.
+
+## Live audit of 2026-12-03 (read-only, external agent)
+
+- No outside page links to any of these addresses, and search engines index none of the POETIKS pages.
+- The planned Phase 1 paths are free on both hosts.
+- The trailers in `hub/assets/storytrailer*.mp4` are served as real videos (about 27 MB each).
+- The atlas blocks non-browser clients (Cloudflare challenge), so links to it won't preview.
+
+## Open decisions (owner)
+
+- Licence. Suggested: CC BY-NC-ND 4.0 for text and images, MIT for code. Not decided, so no LICENSE file yet.
+- The thesis PDF for `/thesis/`, and an English abstract.
+- One English name for the meme platform: the hub says "Giggling at the City", the English long read says "Giggletecture".
+
+## Where things are
+
+- `hub/`: the Vercel site. Fonts are embedded in `hub/fonts.css` as Hebrew and Latin subsets per face.
+- `_meta/PRODUCT.md`, `_meta/DESIGN.md`: the hub's product brief and design system. They sit outside `hub/` so they aren't served.
+- `index.html`, `en/`, `deck/` and the media files at the root: the GitHub Pages long read and slides.
+- `api/`, `lib/`, `test/`: Ask POETIKS. Answers cite a curated catalogue (`hub/ask/catalogue.json`), with a daily quota kept in Vercel Blob and a usage email to the owner.
+- `.github/workflows/narration.yml`: builds the slides' narration audio.
