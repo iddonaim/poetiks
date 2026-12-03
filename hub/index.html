@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<!--
+LANDING (/): the English front door. A plain, readable document in the hub's
+palette (paper, ink, marker red, white stickers with hard shadows). The annotated
+map, the Hebrew-first scroll experience, lives at /map/ and is one tap away.
+All copy is the owner's own: the question and "In brief" are from the closing
+chapter of the English text; the instrument descriptions are from its opening.
+-->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>POETIKS · פה־אתיקה · Iddo Naim, B.Arch thesis, Tel Aviv University</title>
+<meta name="description" content="POETIKS (פה־אתיקה) is a B.Arch thesis that takes memes seriously: can memes be used as design tools? Iddo Naim, Azrieli School of Architecture, Tel Aviv University, 2026.">
+<link rel="canonical" href="https://poetiks.iddonaim.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://poetiks.iddonaim.com/">
+<meta property="og:site_name" content="POETIKS · פה־אתיקה">
+<meta property="og:title" content="POETIKS · פה־אתיקה">
+<meta property="og:description" content="A B.Arch thesis that takes memes seriously. Iddo Naim, Azrieli School of Architecture, Tel Aviv University, 2026.">
+<meta property="og:image" content="https://poetiks.iddonaim.com/assets/og-poetiks.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The hand-drawn POETIKS project map, circled in red marker, under the title פה־אתיקה · POETIKS">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/fonts.css">
+<link rel="stylesheet" href="/ask/widget.css">
+<!-- Vercel Web Analytics: cookieless page views; served only once Analytics is enabled for the project -->
+<script defer src="/_vercel/insights/script.js"></script>
+<style>
+:root{
+  --red:#d2232a;
+  --ink:#141414;
+  --paper:#f4f1ea;
+  --sticker:#ffffff;
+  --faded:#6f6a60;
+  --line:#d8d3c8;
+  --shadow:rgba(20,20,20,.85);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Arimo',Arial,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);
+  background:var(--paper);-webkit-text-size-adjust:100%}
+@media (min-width:760px){body{font-size:18px}}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--red);
+  text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:var(--red)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.skip{position:absolute;left:12px;top:-80px;z-index:10;background:var(--sticker);
+  border:2px solid var(--ink);padding:8px 12px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{max-width:72rem;margin:0 auto;padding-inline:20px}
+.hl{background:linear-gradient(transparent 62%,rgba(210,35,42,.4) 62%)}
+/* ---------- header ---------- */
+.bar{border-bottom:1.5px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:6px 20px;padding-block:14px}
+.bar .who{font-family:'Rubik',sans-serif;font-weight:900;font-size:18px;text-decoration:none;
+  letter-spacing:-.01em}
+.bar nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:2px 16px}
+.bar nav a{font-family:'Rubik',sans-serif;font-weight:700;font-size:15px;text-decoration:none;
+  display:inline-block;padding:4px 0;border-bottom:2px solid transparent}
+.bar nav a:hover{color:var(--ink);border-bottom-color:var(--red)}
+/* ---------- hero ---------- */
+.hero{display:grid;gap:clamp(30px,5vw,60px);align-items:center;
+  padding-block:clamp(28px,6vw,72px) clamp(40px,6vw,72px)}
+@media (min-width:960px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+.wordmark{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;line-height:1}
+.wordmark .latin{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(30px,6vw,46px);
+  letter-spacing:.3em;color:var(--red)}
+.wordmark .he{font-family:'Secular One',sans-serif;font-weight:400;font-size:clamp(28px,5.4vw,42px)}
+.q{font-family:'Rubik',sans-serif;font-weight:900;font-size:clamp(32px,5.6vw,54px);
+  line-height:1.06;letter-spacing:-.015em;margin-top:20px;text-wrap:balance}
+.by{margin-top:18px;max-width:32rem}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-block;font-family:'Rubik',sans-serif;font-weight:700;font-size:16px;
+  line-height:1.2;text-decoration:none;color:var(--ink);background:var(--sticker);
+  border:2px solid var(--ink);padding:11px 16px;box-shadow:4px 4px 0 var(--shadow);
+  transition:transform .12s,box-shadow .12s}
+.btn:hover{color:var(--ink);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--shadow)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.btn.primary,.btn.primary:hover{background:var(--red);color:#fff}
+/* ---------- the map ---------- */
+.map > a{display:block;position:relative;background:var(--sticker);border:2px solid var(--ink);
+  box-shadow:7px 8px 0 var(--shadow);transform:rotate(-1deg);text-decoration:none}
+.map img{display:block;width:100%;height:auto}
+.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.map path{fill:none;stroke:var(--red);stroke-linecap:round;stroke-linejoin:round}
+.map figcaption{margin-top:18px;font-size:15px;color:var(--faded)}
+.map figcaption a{color:var(--ink);font-weight:700}
+/* ---------- sections ---------- */
+.sec{border-top:1.5px solid var(--line);padding-block:clamp(40px,6vw,76px)}
+.sec h2{font-family:'Rubik',sans-serif;font-weight:900;font-size:clamp(26px,4vw,36px);
+  line-height:1.15;letter-spacing:-.01em;margin-bottom:20px}
+.lede{max-width:40rem;margin-bottom:24px}
+.text{max-width:40rem}
+.text p+p{margin-top:14px}
+.rq{margin-top:26px;border-left:4px solid var(--red);padding:2px 0 2px 18px;max-width:40rem}
+.rq p{font-weight:700;line-height:1.5}
+.rq cite{display:block;margin-top:8px;font-style:normal;font-size:15px;color:var(--faded)}
+.src{margin-top:18px;font-size:15px;color:var(--faded)}
+/* what changes */
+.three{list-style:none;display:grid;gap:22px;counter-reset:n}
+@media (min-width:760px){.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.three li{counter-increment:n;background:var(--sticker);border:2px solid var(--ink);
+  box-shadow:6px 7px 0 var(--shadow);padding:18px 20px 20px}
+.three li::before{content:counter(n);display:block;font-family:'Anton',sans-serif;font-size:34px;
+  line-height:1;color:var(--red);margin-bottom:10px}
+.three h3{font-family:'Rubik',sans-serif;font-weight:900;font-size:20px;line-height:1.2;margin-bottom:8px}
+.three p{font-size:16px}
+/* trailer */
+.trailer{display:grid;gap:30px;align-items:center}
+@media (min-width:760px){.trailer{grid-template-columns:minmax(0,1fr) auto}}
+.player{width:min(100%,320px);margin-inline:auto;background:var(--ink);border:2px solid var(--ink);
+  box-shadow:6px 7px 0 var(--shadow)}
+.player video{display:block;width:100%;aspect-ratio:9/16;max-height:78svh;object-fit:contain;
+  background:var(--ink)}
+.lang{display:flex;gap:10px;margin-top:20px}
+.lang button{font-family:'Rubik',sans-serif;font-weight:700;font-size:15px;min-width:5.5rem;
+  padding:8px 14px;color:var(--ink);background:var(--sticker);border:2px solid var(--ink);
+  box-shadow:3px 3px 0 var(--shadow);cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--red);color:#fff}
+/* read */
+.chapters{list-style:none;display:grid;gap:12px;max-width:52rem}
+@media (min-width:760px){.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chapters a{display:flex;gap:14px;align-items:baseline;height:100%;padding:12px 16px;
+  background:var(--sticker);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--shadow);
+  text-decoration:none}
+.chapters a:hover{background:var(--red);color:#fff}
+.chapters .n{font-family:'Anton',sans-serif;font-size:24px;line-height:1;color:var(--red);min-width:1ch}
+.chapters a:hover .n,.chapters a:hover small{color:#fff}
+.chapters b{display:block;font-family:'Rubik',sans-serif;font-weight:700;line-height:1.25}
+.chapters small{display:block;font-size:14px;color:var(--faded);margin-top:2px}
+.more{margin-top:22px;max-width:44rem}
+/* try */
+.tools{display:grid;gap:24px}
+@media (min-width:700px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.tools{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tool{display:flex;flex-direction:column;background:var(--sticker);border:2px solid var(--ink);
+  box-shadow:6px 7px 0 var(--shadow)}
+.tool .visual{display:block;flex:none;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;
+  border-bottom:2px solid var(--ink);background:var(--paper)}
+.tool .visual.ask{display:grid;place-items:center;background:var(--red);color:#fff;
+  font-family:'Anton',sans-serif;font-size:72px;line-height:1}
+.tool .body{display:flex;flex-direction:column;gap:10px;flex:1;padding:16px 18px 18px}
+.tool h3{font-family:'Rubik',sans-serif;font-weight:900;font-size:20px;line-height:1.2}
+.tool p{font-size:16px}
+.tool .go{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 16px;font-family:'Rubik',sans-serif;
+  font-weight:700;font-size:16px}
+.also{margin-top:28px;max-width:44rem}
+/* about */
+.about p+p{margin-top:10px}
+/* footer */
+.foot{border-top:1.5px solid var(--line)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;
+  padding-block:26px 44px;font-size:15px;color:var(--faded)}
+.foot a{color:var(--ink);font-weight:700}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+}
+@media print{
+  .bar nav,.actions,.player,.lang,dialog,.skip{display:none!important}
+  body{background:#fff;font-size:11pt}
+  .map a,.three li,.tool,.chapters a{box-shadow:none;transform:none}
+  .sec{break-inside:avoid-page}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="who" href="/">Iddo Naim</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#read">Read</a></li>
+        <li><a href="#trailer">Trailer</a></li>
+        <li><a href="/map/">Map</a></li>
+        <li><a href="#ask" aria-haspopup="dialog">Ask</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="/map/" lang="he" hreflang="he">עברית</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap hero">
+    <div>
+      <h1 class="wordmark"><span class="latin">POETIKS</span> <span class="he" lang="he" dir="rtl">פה־אתיקה</span></h1>
+      <p class="q">Can memes be used as <span class="hl">design tools?</span></p>
+      <p class="by">A B.Arch thesis by <strong>Iddo Naim</strong>. Azrieli School of Architecture, Tel&nbsp;Aviv University, 2026.</p>
+      <p class="actions">
+        <a class="btn primary" href="https://iddonaim.github.io/poetiks/en/">Read the six chapters</a>
+        <a class="btn" href="#trailer">Watch the trailer</a>
+        <a class="btn" href="/map/">Explore the map</a>
+      </p>
+    </div>
+    <figure class="map">
+      <a href="/map/">
+        <img src="/assets/map_clean.jpg" width="1220" height="818" alt="The POETIKS project map: districts named Public Memescape, Platform, Cuboid Studio, Geometry, The Seventy, Theory and Site, each circled in red marker.">
+        <svg viewBox="0 0 1220 818" aria-hidden="true" focusable="false">
+          <path stroke-width="7" d="M575,180 C455,168 380,205 385,255 C390,308 505,330 610,318 C712,306 745,262 718,222 C690,184 560,164 500,182"/>
+          <path stroke-width="6" d="M655,120 C640,140 628,152 616,166 M616,166 l20,-8 M616,166 l4,-22"/>
+          <path stroke-width="7" d="M600,335 C480,345 430,400 455,470 C482,542 620,572 725,540 C826,510 828,420 770,375 C716,333 610,325 570,340"/>
+          <path stroke-width="6.5" d="M965,420 C880,418 830,445 838,485 C846,528 940,545 1000,528 C1058,512 1062,462 1020,438 C985,418 930,415 905,424"/>
+          <path stroke-width="5.5" d="M790,560 C815,548 838,535 858,522 M858,522 l-24,2 M858,522 l-8,22"/>
+          <path stroke-width="6.5" d="M1015,245 C930,224 850,245 830,294 C807,351 892,389 1000,382 C1106,375 1160,329 1139,285 C1121,246 1045,232 982,242"/>
+          <path stroke-width="7" d="M560,610 C445,622 400,660 425,692 C452,726 640,732 760,712 C868,694 890,652 845,628 C800,605 640,600 590,612"/>
+          <path stroke-width="7" d="M290,330 C195,336 148,380 165,440 C183,502 300,528 380,505 C458,483 462,405 415,368 C372,335 300,326 270,338"/>
+          <path stroke-width="5.5" d="M410,560 C380,548 352,538 322,528 M322,528 l24,-4 M322,528 l12,20"/>
+          <path stroke-width="6" d="M350,342 C385,320 420,298 458,274 M458,274 l-24,3 M458,274 l-8,22"/>
+        </svg>
+      </a>
+      <figcaption>The project map. Each circled district is a part of the project. <a href="/map/">Walk through it</a>, in Hebrew with English notes.</figcaption>
+    </figure>
+  </div>
+
+  <section id="brief" class="sec" aria-labelledby="brief-h">
+    <div class="wrap">
+      <h2 id="brief-h"><span class="hl">In brief</span></h2>
+      <div class="text">
+        <p>POETIKS is a proposal for a way of working: a platform where cultural readings surface, a translation regime that tracks what was chosen, changed and lost, a geometric language that holds relationships, and tools for examining, disassembling, reassembling and continuing.</p>
+        <p>The project began with the question of how the ways people see the city, talk about it and laugh about it could enter its design. Over the year, the way passed between these spaces — from the cats and the physical models, through the meme platform, to the language model and the computational system. At every stage the same question returned: how does a cultural reading become material you can build with, without losing the ability to see where it came from and how it changed.</p>
+        <p>People already use space, interpret it and tell stories about it; memes are part of those stories. If architecture is becoming computational, then its context, its critique and its cultural interpretation deserve computational tools as well. The tools widen the space of reading and action; the architectural decision remains ours.</p>
+      </div>
+      <blockquote class="rq">
+        <p>How can a memetic-adaptive framework be established — one that enables a re-reading of existing spaces through humor and through principles of participation and circulation — while preserving enough room for action to create a multi-dimensional architecture that keeps changing and staying relevant over time?</p>
+        <cite>The research question</cite>
+      </blockquote>
+      <p class="src">From the opening and closing chapters of the text.</p>
+    </div>
+  </section>
+
+  <section id="changes" class="sec" aria-labelledby="changes-h">
+    <div class="wrap">
+      <h2 id="changes-h"><span class="hl">What changes for architecture</span></h2>
+      <ol class="three">
+        <li><h3>Memes become a layer of context</h3><p>Humor, association, critique, cultural memory and unexpected use join sun, wind, movement, regulation and existing programs.</p></li>
+        <li><h3>Critique gains an operation inside the system</h3><p>One can ask which gap a meme identifies, and which relationship it inverts, amplifies or shifts.</p></li>
+        <li><h3>Translation becomes something that can be traced</h3><p>The source, the reading, the language model's proposal, the computational operation and the human decision are kept as a sequence.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="trailer" class="sec" aria-labelledby="trailer-h">
+    <div class="wrap trailer">
+      <div>
+        <h2 id="trailer-h"><span class="hl">The trailer</span></h2>
+        <p class="lede">Memes in, diagrams out: the project in thirty seconds.</p>
+        <div class="lang" role="group" aria-label="Trailer language">
+          <button type="button" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" data-lang="he" aria-pressed="false" lang="he">עברית</button>
+        </div>
+      </div>
+      <div class="player">
+        <video id="trailer-video" src="/assets/storytraileren.mp4" poster="/assets/storytraileren-poster.jpg" controls playsinline preload="none" aria-label="POETIKS trailer"></video>
+      </div>
+    </div>
+  </section>
+
+  <section id="read" class="sec" aria-labelledby="read-h">
+    <div class="wrap">
+      <h2 id="read-h"><span class="hl">Read</span></h2>
+      <p class="lede">The project in six chapters, with images and demos. In English, and in the Hebrew original.</p>
+      <ol class="chapters">
+        <li><a href="https://iddonaim.github.io/poetiks/en/#ch1"><span class="n">1</span><span><b>The Reading</b><small>What the system is for</small></span></a></li>
+        <li><a href="https://iddonaim.github.io/poetiks/en/#ch2"><span class="n">2</span><span><b>Foundations of the System</b><small>Process</small></span></a></li>
+        <li><a href="https://iddonaim.github.io/poetiks/en/#ch3"><span class="n">3</span><span><b>The Translation</b><small>The translation system</small></span></a></li>
+        <li><a href="https://iddonaim.github.io/poetiks/en/#ch4"><span class="n">4</span><span><b>Nahalat Yitzhak and the System Section</b><small>Outputs</small></span></a></li>
+        <li><a href="https://iddonaim.github.io/poetiks/en/#ch5"><span class="n">5</span><span><b>Who Gave the System Its Operations</b><small>Theoretical foundations</small></span></a></li>
+        <li><a href="https://iddonaim.github.io/poetiks/en/#ch6"><span class="n">6</span><span><b>What Changes for Architecture</b><small>Summary</small></span></a></li>
+      </ol>
+      <p class="more">Also: <a href="https://iddonaim.github.io/poetiks/" hreflang="he">the Hebrew original</a>, and <a href="https://iddonaim.github.io/poetiks/deck/">the 40 slides</a>, narrated in Hebrew.</p>
+    </div>
+  </section>
+
+  <section id="try" class="sec" aria-labelledby="try-h">
+    <div class="wrap">
+      <h2 id="try-h"><span class="hl">Try the instruments</span></h2>
+      <p class="lede">To test the question, two instruments were built. Both live online.</p>
+      <div class="tools">
+        <article class="tool">
+          <img class="visual" src="/assets/ch02_meme-00.jpg" alt="A meme from the platform: “my mental stability lately”." loading="lazy" width="758" height="421">
+          <div class="body">
+            <h3>The meme platform</h3>
+            <p>A platform for making and sharing memes about the built environment, collecting the moments when people notice something in space and react to it. Hebrew interface.</p>
+            <p class="go"><a href="https://memes.iddonaim.com/gallery">Gallery</a><a href="https://memes.iddonaim.com/create">Make a meme</a></p>
+          </div>
+        </article>
+        <article class="tool">
+          <img class="visual" src="/assets/studio_app.jpg" alt="Cuboid Studio’s interface: choosing a cube and a meme." loading="lazy" width="1440" height="960">
+          <div class="body">
+            <h3>Cuboid Studio</h3>
+            <p>The translation system. It takes those readings, the platform's memes, and uses them to discover new ways of seeing a space, opening a passage toward architectural action.</p>
+            <p class="go"><a href="https://cuboidstudio.vercel.app">Open the studio</a></p>
+          </div>
+        </article>
+        <article class="tool">
+          <img class="visual" src="/assets/cards/V-35.svg" alt="Variation card V-35: a 42 mm cuboid with four of its eight possible cuts." loading="lazy" width="1080" height="800">
+          <div class="body">
+            <h3>The seventy</h3>
+            <p>Seventy variation cards: one 42&nbsp;mm cuboid, eight possible cuts, four on each card. C(8,4)&nbsp;=&nbsp;70.</p>
+            <p class="go"><a href="/seventy/">See all seventy</a></p>
+          </div>
+        </article>
+        <article class="tool">
+          <div class="visual ask" aria-hidden="true">?</div>
+          <div class="body">
+            <h3>Ask POETIKS</h3>
+            <p>Ask about the project in English or Hebrew. Answers come from the project's repository maps and outputs, with their sources.</p>
+            <p class="go"><a href="#ask" aria-haspopup="dialog">Ask a question</a></p>
+          </div>
+        </article>
+      </div>
+      <p class="also">Also: <a href="https://poetiks-agency-atlas.iddonaim.chatgpt.site">the agency atlas</a>, maps of agency and participatory design in the system, and <a href="https://github.com/iddonaim/poetiks">the code on GitHub</a>.</p>
+    </div>
+  </section>
+
+  <section id="about" class="sec about" aria-labelledby="about-h">
+    <div class="wrap">
+      <h2 id="about-h"><span class="hl">About</span></h2>
+      <p><strong>Iddo Naim</strong>, B.Arch, Azrieli School of Architecture, Tel Aviv University, 2026.</p>
+      <p>Final project, 2025–26. Studio: Arch. Yoram Shilo. Thesis advisor: Dr. Arch. Dikla Yizhar.</p>
+      <p>Contact: <a href="mailto:studio@iddonaim.com">studio@iddonaim.com</a> · Instagram <a href="https://www.instagram.com/iddonaim">@iddonaim</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>POETIKS · <span lang="he">פה־אתיקה</span> · Iddo Naim, 2026</span>
+    <span lang="he" dir="rtl">בעברית: <a href="/map/">המפה</a></span>
+  </div>
+</footer>
+
+<dialog id="ask-poetiks" aria-labelledby="ask-heading">
+  <div class="ask-head"><h2 id="ask-heading">Ask POETIKS <bdi lang="he">/ שאלו את POETIKS</bdi></h2>
+    <button class="ask-close" type="button" aria-label="Close / סגירה">×</button>
+  </div>
+  <form id="ask-form">
+    <label for="ask-question">Ask in English or Hebrew · <span lang="he">שאלה בעברית או באנגלית</span></label>
+    <div class="ask-row"><input id="ask-question" name="question" dir="auto" maxlength="1200" required autofocus autocomplete="off">
+      <button type="submit">Ask / שאלו</button></div>
+  </form>
+  <div class="ask-samples">
+    <button type="button">How does the system work?</button>
+    <button type="button">Which Decode exports include the underlay?</button>
+  </div>
+  <div id="ask-result" aria-live="polite" aria-atomic="true" dir="auto" tabindex="-1"></div>
+  <p class="ask-tip">From the project’s repo maps and outputs · <span lang="he">מתוך מפות המאגרים ותוצרי הפרויקט</span></p>
+</dialog>
+<script type="module" src="/ask/widget.mjs"></script>
+
+<script>
+(function(){
+  var video=document.getElementById('trailer-video');
+  var sources={
+    en:{src:'/assets/storytraileren.mp4',poster:'/assets/storytraileren-poster.jpg'},
+    he:{src:'/assets/storytrailerhe.mp4',poster:'/assets/storytrailerhe-poster.jpg'}
+  };
+  var buttons=document.querySelectorAll('.lang button');
+  buttons.forEach(function(button){
+    button.addEventListener('click',function(){
+      var s=sources[button.dataset.lang];
+      if(video.getAttribute('src')===s.src){return;}
+      var wasPlaying=!video.paused;
+      video.setAttribute('poster',s.poster);
+      video.setAttribute('src',s.src);
+      video.load();
+      buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b===button));});
+      if(wasPlaying){video.play().catch(function(){});}
+    });
+  });
+})();
+</script>
+</body>
+</html>
