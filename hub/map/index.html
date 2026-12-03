@@ -126,6 +126,7 @@ section:nth-of-type(even).on .sticker{transform:rotate(1.2deg) translateY(0)}
 .artifact-carousel img{flex:0 0 42%;width:42%;aspect-ratio:3/4;object-fit:cover;
   border:2px solid var(--ink);scroll-snap-align:start;background:var(--paper)}
 .artifact-carousel img.pamphlet{object-fit:contain;background:#fff}
+.artifact-carousel:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .sticker .go.secondary{background:var(--sticker);color:var(--ink)}
 .sticker .go.secondary:hover,.sticker .go.secondary:focus-visible{
@@ -264,7 +265,7 @@ body.past-title #chip{opacity:1}
   </div>
 </div>
 
-<div id="chip">פה־אתיקה</div>
+<div id="chip" aria-hidden="true">פה־אתיקה</div>
 
 <main>
   <section id="s-title" data-stop="0">
@@ -309,7 +310,7 @@ body.past-title #chip{opacity:1}
     <div id="card-platform" class="sticker">
       <h2>מסתכלים מסביב. <span class="u">אומרים משהו.</span></h2>
       <p>„מגחכים על העיר” — פלטפורמה השתתפותית לממים על המרחב הבנוי. רואים משהו ברחוב, עושים עליו מם, והוא נכנס לשדה — יחד עם התגובות, השיתופים והרמיקסים של כולם.</p>
-      <div class="artifact-carousel" aria-label="גיחוכים ופליירים מתוך הפלטפורמה">
+      <div class="artifact-carousel" role="region" tabindex="0" aria-label="גיחוכים ופליירים מתוך הפלטפורמה">
         <img src="/assets/ch02_meme-00.jpg" alt="מם: היציבות הנפשית שלי לאחרונה" loading="lazy">
         <img src="/assets/ch02_meme-07.jpg" alt="מם: כשנגמר הנייר טואלט" loading="lazy">
         <img src="/assets/ch02_meme-06.jpg" alt="מם פרפר: האם זה באוהאוס?" loading="lazy">
