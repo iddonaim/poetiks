@@ -1,6 +1,6 @@
 # POETIKS web: working context
 
-Last updated 2026-12-03. Read this before changing anything in this repository, and update it as work lands.
+Last updated 2026-12-05. Read this before changing anything in this repository, and update it as work lands.
 
 ## What this repository serves
 
@@ -36,11 +36,11 @@ English-reading academic readers abroad come first; Hebrew stays one tap away. T
   - Done: English front matter on the hub's first screen (name, degree, school, the question, links to the English text and the slides); an English title, description, preview image (`hub/assets/og-poetiks.jpg`), canonical URL and favicons; Rubik 700 Latin subset and generic font fallbacks; hub and long read linked both ways; the hub's "thesis" links now open the long read instead of the atlas, and the atlas keeps a chip in the finale; the long read prints (it was blank after page 2); `_meta/` moved out of the deployed folder; README; Web Analytics script tag.
   - Owner's part: switch on Web Analytics in Vercel (Project, Analytics, Enable). Until then the script request returns 404, which does no harm. Set the repository's About fields on GitHub (cloud sessions can't write repository settings): website https://poetiks.iddonaim.com (it still says cuboid-marketing.vercel.app), and the topics architecture, memes, thesis, computational-design, generative-design and humor.
 - **Phase 1: one domain and the new landing.** Started early, at the owner's request for a working English landing first.
-  - Done: the English landing at `/` and the map at `/map/` (PR #12); the long text and slides served from the domain at `/read/`, `/he/read/` and `/deck/`, with github.io redirecting to them.
+  - Done: the English landing at `/` and the map at `/map/` (PR #12); the long text and slides served from the domain at `/read/`, `/he/read/` and `/deck/`, with github.io redirecting to them (PR #13); buttons to Cuboid Studio and the meme platform on the landing's first screen (PR #15).
   - Still to do: a Hebrew landing at `/he/` (for now "עברית" leads to the map); `/thesis/` with the PDF; whether cuboid-marketing.vercel.app should redirect (a 307) to the domain or keep serving the same site (it serves it today, which also keeps the shirt independent of the domain's renewal).
   - Design decisions wait until the site reaches a decent level (owner, 2026-12-03).
 - **Phase 2: accessibility and media.**
-  - Done (2026-12-03): axe-core (WCAG 2.2 AA plus best practices) reports no violations on `/`, `/map/`, `/read/`, `/he/read/`, `/deck/` and `/seventy/`. That took landmarks on the long texts and slides, a keyboard-reachable carousel on the map, and the decorative wordmark chip hidden from screen readers. `robots.txt` and `sitemap.xml` exist now.
+  - Done (2026-12-03): axe-core (WCAG 2.2 AA plus best practices) reports no violations on `/`, `/map/`, `/read/`, `/he/read/`, `/deck/` and `/seventy/`. That took landmarks on the long texts and slides, a keyboard-reachable carousel on the map, and the decorative wordmark chip hidden from screen readers. `robots.txt`, `sitemap.xml` and a styled `404.html` exist now (PR #14).
   - Still to do: captions in both languages, a pause-motion control, and English alt text on the map.
 - **Phase 3: portfolio frame and citability.** A shared frame with iddonaim.com, About, CV and research pages, a Zenodo DOI and ORCID, citation tags on `/thesis/`.
 
