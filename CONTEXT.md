@@ -39,7 +39,8 @@ English-reading academic readers abroad come first; Hebrew stays one tap away. T
   - Owner's part: set the repository's About fields on GitHub (cloud sessions can't write repository settings): website https://poetiks.iddonaim.com (it still says cuboid-marketing.vercel.app), and the topics architecture, memes, thesis, computational-design, generative-design and humor.
 - **Phase 1: one domain and the new landing.** Started early, at the owner's request for a working English landing first.
   - Done: the English landing at `/` and the map at `/map/` (PR #12); the long text and slides served from the domain at `/read/`, `/he/read/` and `/deck/`, with github.io redirecting to them (PR #13); buttons to Cuboid Studio and the meme platform on the landing's first screen (PR #15); the Hebrew landing at `/he/` (2026-12-26), with hreflang links between the two landings, and "עברית" on `/` now leading to it.
-  - Still to do: the owner's approval of the short Hebrew labels on `/he/` and `/map/` marked "draft" in the HTML comments; `/thesis/` with the PDF; whether cuboid-marketing.vercel.app should redirect (a 307) to the domain or keep serving the same site (it serves it today, which also keeps the shirt independent of the domain's renewal).
+  - The owner approved the short Hebrew lines written for `/he/` and `/map/` on 2026-12-26.
+  - Still to do: `/thesis/` with the PDF; whether cuboid-marketing.vercel.app should redirect (a 307) to the domain or keep serving the same site (it serves it today, which also keeps the shirt independent of the domain's renewal).
   - Design decisions wait until the site reaches a decent level (owner, 2026-12-03).
 - **Phase 2: accessibility and media.**
   - Done (2026-12-03): axe-core (WCAG 2.2 AA plus best practices) reports no violations on `/`, `/map/`, `/read/`, `/he/read/`, `/deck/` and `/seventy/`. That took landmarks on the long texts and slides, a keyboard-reachable carousel on the map, and the decorative wordmark chip hidden from screen readers. `robots.txt`, `sitemap.xml` and a styled `404.html` exist now (PR #14).
@@ -58,7 +59,8 @@ English-reading academic readers abroad come first; Hebrew stays one tap away. T
 
 - Licence. Suggested: CC BY-NC-ND 4.0 for text and images, MIT for code. Not decided, so no LICENSE file yet.
 - The thesis PDF for `/thesis/`, and an English abstract.
-- One name for the meme platform. English: the hub says "Giggling at the City", the long read says "Giggletecture". Hebrew: the map says "מגחכים על העיר", the long read says "לגחך על העיר". `/he/` avoids the question and says "פלטפורמת הממים".
+- The meme platform's Hebrew name is settled: "מגחכים על העיר" (in the project's source of truth since 2026-07-23, confirmed by the owner on 2026-12-26). `/he/` and `/map/` use it. Two places still say "לגחך על העיר" and wait for the owner's go-ahead, because they are the owner's own text: the platform card in `/he/read/`, and slide 7 of `/deck/`, where the recorded narration says it too.
+- One English name for the meme platform: the map says "Giggling at the City", the long read says "Giggletecture".
 
 ## Where things are
 
