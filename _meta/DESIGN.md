@@ -61,7 +61,7 @@ components:
 
 # Design System: POETIKS Hub (פה־אתיקה)
 
-Since 2026-12-03 this hub lives at `/map/` (`hub/map/index.html`). The root `/` is an English landing page (`hub/index.html`): a plain, readable document, not a scroll sequence, built from the same tokens (paper, ink, marker red, white stickers with hard offset shadows) and the same four fonts, with Arimo as the body voice at 17–18px. The rules below are for the map.
+Since 2026-12-03 this hub lives at `/map/` (`hub/map/index.html`). The root `/` is an English landing page (`hub/index.html`), and `/he/` (`hub/he/index.html`, since 2026-12-26) is its Hebrew RTL counterpart; they share `hub/landing.css`, written with logical properties where a side matters. Both are a plain, readable document, not a scroll sequence, built from the same tokens (paper, ink, marker red, white stickers with hard offset shadows) and the same four fonts, with Arimo as the body voice at 17–18px. The rules below are for the map.
 
 ## Overview
 
@@ -186,6 +186,7 @@ The core unit — one per scroll stop. **Character:** a caption slapped onto the
 - **Structure:** one SVG layer (`#anno`, viewBox 0 0 1220 818) over the map; one `<g id="a1">…"a5">` per stop. Main path: a hand-wobbled circling loop, stroke-width 6.5–7. Optional `.p2` second path: an arrow (shaft + two head strokes), stroke-width 5.5–6.
 - **Draw-on:** stroke-dasharray/dashoffset animation; path lengths measured at runtime (`getTotalLength() + 2`) into `--len`. On stop entry the group gets `.on` and strokes draw over `1s cubic-bezier(.5,0,.2,1)`, with `.p2` delayed .45s. This is the system's one authored motion moment.
 - **Accumulation:** strokes persist once drawn; the finale shows all five at full-map zoom.
+- **Pause motion:** a 40px square sticker chip (`#motion`, top inline-end, opposite the wordmark chip) stops everything that moves by itself: the living map, the SITE clips and the cue bob. The choice is remembered. Strokes and camera still answer the scroll. It is a control, not page chrome; nothing else joins it. Hidden under reduced motion.
 - **Reduced motion:** `prefers-reduced-motion` swaps the stroke draw for simple opacity gating (strokes appear pre-drawn) and disables the camera transition and cue bob.
 
 ## Do's and Don'ts

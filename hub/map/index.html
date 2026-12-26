@@ -201,6 +201,22 @@ section:nth-of-type(even).on .sticker{transform:rotate(1.2deg) translateY(0)}
 .handle a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .foot{margin-top:14px;padding-top:10px;border-top:1.5px solid #d8d3c8;
   font-size:11px;color:#6f6a60}
+/* ---------- for screen readers only: the English descriptions ---------- */
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px!important;padding:0;border:0;
+  overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* ---------- pause-motion chip ---------- */
+#motion{position:fixed;top:calc(10px + env(safe-area-inset-top));inset-inline-end:12px;z-index:3;
+  width:40px;height:40px;display:grid;place-items:center;color:var(--ink);
+  background:var(--sticker);border:2px solid var(--ink);transform:rotate(1.5deg);
+  box-shadow:3px 3px 0 rgba(20,20,20,.85);cursor:pointer}
+#motion[hidden]{display:none}
+#motion svg{width:16px;height:16px;fill:currentColor}
+#motion .play,.still #motion .pause{display:none}
+.still #motion .play{display:block}
+#motion:hover{background:var(--red);color:#fff}
+#motion:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.still .cue .arr{animation:none}
+@media (prefers-reduced-motion:reduce){#motion{display:none}}
 /* ---------- wordmark chip ---------- */
 #chip{position:fixed;top:calc(10px + env(safe-area-inset-top));inset-inline-start:12px;
   z-index:3;font-family:'Secular One',sans-serif;font-size:17px;background:var(--sticker);
@@ -266,6 +282,14 @@ body.past-title #chip{opacity:1}
 </div>
 
 <div id="chip" aria-hidden="true">פה־אתיקה</div>
+<!-- Stops everything that moves by itself: the living map, the SITE clips, the scroll cue
+     (WCAG 2.2.2). Remembered between visits. Not shown when the system asks for reduced
+     motion, because nothing moves then. -->
+<button id="motion" type="button" hidden>
+  <svg class="pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M2,1h4.2v14H2zM9.8,1H14v14H9.8z"/></svg>
+  <svg class="play" viewBox="0 0 16 16" aria-hidden="true"><path d="M3,1l11,7L3,15z"/></svg>
+  <span class="vh"><span data-he>עצירת התנועה</span> / <span data-en lang="en">Pause motion</span></span>
+</button>
 
 <main>
   <section id="s-title" data-stop="0">
@@ -278,6 +302,7 @@ body.past-title #chip{opacity:1}
         <p class="front-q">Can memes be used as design tools?</p>
         <p class="front-links"><a class="primary" href="/read/">Read in English</a> <a href="/deck/">Slides (Hebrew)</a></p>
       </div>
+      <p class="vh" lang="en" dir="ltr">Behind this page is the hand-drawn project map. Its districts are Public Memescape, Platform, Cuboid Studio, Geometry, The Seventy, Theory and Site. As you scroll, each stop is circled in red marker.</p>
       <a class="go secondary" href="#ask" aria-haspopup="dialog">שאלו את POETIKS · Ask</a>
     </div>
     <div class="cue">גללו. זה מסביר את עצמו.<span class="arr">↓</span></div>
@@ -286,20 +311,21 @@ body.past-title #chip{opacity:1}
   <section id="s-site-start" data-stop="1">
     <div id="card-site-start" class="sticker site-start">
       <h2 lang="en">SITE</h2>
-      <div class="video-strip">
+      <div class="video-strip" role="img" aria-label="שלושה סרטונים: חתולים בחלל מעל הירח, חתולים בקערת ראמן, חתולים על המבנה הבלתי־אפשרי של אשר">
         <video src="/assets/site-cats-space.mp4" muted loop playsinline autoplay preload="metadata"></video>
         <video src="/assets/site-cats-ramen.mp4" muted loop playsinline autoplay preload="metadata"></video>
         <video src="/assets/site-cats-generated.mp4" muted loop playsinline autoplay preload="metadata"></video>
       </div>
+      <p class="vh" lang="en" dir="ltr">Three looping clips of cats: two in space helmets floating above the Moon, two in a bowl of ramen, and several climbing Escher’s impossible waterfall building.</p>
     </div>
   </section>
 
   <section id="s-story" data-stop="2">
     <div id="card-story" class="sticker story-sticker">
       <div class="story-player">
-        <video id="story-video" src="/assets/storytrailerhe.mp4" controls playsinline preload="metadata"></video>
+        <video id="story-video" lang="en" aria-label="POETIKS trailer" src="/assets/storytrailerhe.mp4" controls playsinline preload="metadata"></video>
       </div>
-      <div class="language-toggle" aria-label="Story trailer language">
+      <div class="language-toggle" role="group" lang="en" aria-label="Story trailer language">
         <button type="button" data-language="he" aria-pressed="true">HE</button>
         <button type="button" data-language="en" aria-pressed="false">EN</button>
       </div>
@@ -318,6 +344,7 @@ body.past-title #chip{opacity:1}
         <img class="pamphlet" src="/assets/platform-pamphlet-drake.jpg" alt="פלייר מגחכים על העיר עם Drake וקוד QR" loading="lazy">
         <img class="pamphlet" src="/assets/platform-pamphlet-nahalat-yitzhak.jpg" alt="פלייר נחלת יצחק עם חזית עיני חתול וקוד QR" loading="lazy">
       </div>
+      <p class="vh" lang="en" dir="ltr">Four memes and two flyers from the platform, with their Hebrew text translated. A restaurant front that has collapsed into the street: “my mental stability lately”. A round tower with its cladding half finished: “when the toilet paper runs out”. The “is this a pigeon?” meme: “me, looking at a random building in Tel Aviv: is this Bauhaus?” The same meme: “Tel Aviv Municipality, facade renovation: is this good urbanism?” A flyer in which Drake turns down complaining to the neighbor about the neighborhood and approves of giggling at the city. A Nahalat Yitzhak flyer showing a worn building covered in googly eyes. Both flyers carry a QR code.</p>
       <p class="en" lang="en">“Giggling at the City” is a participatory platform for creating and sharing memes about the built environment. Turn an observation into a meme and add your reading to the memescape.</p>
       <div class="actions">
         <a class="go" href="https://memes.iddonaim.com/create">צרו גיחוך ←</a>
@@ -335,6 +362,7 @@ body.past-title #chip{opacity:1}
         <img class="wide" src="/assets/cards/V-35.svg" alt="קלף וריאציה V-35" loading="lazy">
         <img class="wide" src="/assets/cards/V-69.svg" alt="קלף וריאציה V-69" loading="lazy">
       </div>
+      <p class="vh" lang="en" dir="ltr">Three of the variation cards, V-00, V-35 and V-69. Each marks which four of the eight possible cuts made it.</p>
       <p class="en" lang="en">70 variation cards · one 42mm cuboid · four boolean cuts each</p>
       <a class="go" href="/seventy/">לכל הקלפים ←</a>
     </div>
@@ -349,6 +377,7 @@ body.past-title #chip{opacity:1}
         <img src="/assets/ch04_v42.jpg" alt="וריאציה 42">
         <img src="/assets/ch04_v69.jpg" alt="וריאציה 69">
       </div>
+      <p class="vh" lang="en" dir="ltr">Drawings of variations 00, 42 and 69: a cube with its four cuts, seen from above at an angle, from six sides, and as a notation.</p>
       <p class="en" lang="en">The Seventy: seventy argued variations on a cube.</p>
     </div>
   </section>
@@ -370,6 +399,7 @@ body.past-title #chip{opacity:1}
       <h2>סטודיו שלוקח קובייה <span class="u">ברצינות מוגזמת</span></h2>
       <p>CUBOID STUDIO — אפליקציה חיה שמייצרת וריאציות אדריכליות על קובייה אחת. אפשר (וכדאי) לשחק.</p>
       <div class="strip"><img class="wide" src="/assets/studio_app.jpg" alt="ממשק האפליקציה — בחירת קובייה ומם"></div>
+      <p class="vh" lang="en" dir="ltr">Cuboid Studio’s interface: an assembly of cut cubes with one highlighted, and the prompt “Pick a cube. Pick a meme.”</p>
       <p class="en" lang="en">A live generative studio. One cube, endless takes.</p>
       <a class="go" href="https://cuboidstudio.vercel.app">לאפליקציה ←</a>
       <a class="go secondary" href="#ask" aria-haspopup="dialog">איך זה עובד?</a>
@@ -468,14 +498,19 @@ body.past-title #chip{opacity:1}
   window.addEventListener('resize',measure);
   measure();
   var cards=document.querySelectorAll('section>.sticker');
+  // still: nothing moves by itself. On from the start under reduced motion, or if chosen before.
+  var still=reduceMotion, siteVisible=false;
+  var mapVid=document.getElementById('mapvid');
   var siteVids=document.querySelectorAll('.video-strip video');
   var siteVideoIo=new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      siteVids.forEach(function(v){
-        if(e.isIntersecting && !reduceMotion){v.play().catch(function(){});}else{v.pause();}
-      });
-    });
+    es.forEach(function(e){siteVisible=e.isIntersecting;});
+    playSiteVids();
   },{threshold:0.1});
+  function playSiteVids(){
+    siteVids.forEach(function(v){
+      if(siteVisible && !still){v.play().catch(function(){});}else{v.pause();}
+    });
+  }
   siteVideoIo.observe(document.getElementById('card-site-start'));
   var storyVideo=document.getElementById('story-video');
   var storySources={
@@ -507,7 +542,7 @@ body.past-title #chip{opacity:1}
         sec.classList.add('on');
         cur=i;apply(i);
         document.body.classList.toggle('past-title',i>0);
-        if(!reduceMotion){document.getElementById('mapvid').play().catch(function(){});}
+        if(!still){mapVid.play().catch(function(){});}
         var reveals={a5:1,a7:2,a1:3,a6:4,a3:5,a4:6,a2:7};
         Object.keys(reveals).forEach(function(id){
           document.getElementById(id).classList.toggle('on',i>=reveals[id] || i===9);
@@ -516,7 +551,23 @@ body.past-title #chip{opacity:1}
     });
   },{threshold:0.45});
   cards.forEach(function(card){io.observe(card)});
-  if(reduceMotion){document.getElementById('mapvid').pause();}
+  var motion=document.getElementById('motion');
+  function setStill(value){
+    still=value;
+    document.body.classList.toggle('still',still);
+    motion.querySelector('[data-he]').textContent=still?'הפעלת התנועה':'עצירת התנועה';
+    motion.querySelector('[data-en]').textContent=still?'Play motion':'Pause motion';
+    if(still){mapVid.pause();}else{mapVid.play().catch(function(){});}
+    playSiteVids();
+  }
+  var saved=null;
+  try{saved=localStorage.getItem('poetiks-motion');}catch(e){}
+  setStill(reduceMotion || saved==='still');
+  motion.hidden=false;
+  motion.addEventListener('click',function(){
+    setStill(!still);
+    try{localStorage.setItem('poetiks-motion',still?'still':'moving');}catch(e){}
+  });
   // set dash lengths
   document.querySelectorAll('#anno path').forEach(function(p){
     var L=Math.ceil(p.getTotalLength())+2;
