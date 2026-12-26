@@ -3,6 +3,7 @@
 LANDING (/): the English front door. A plain, readable document in the hub's
 palette (paper, ink, marker red, white stickers with hard shadows). The annotated
 map, the Hebrew-first scroll experience, lives at /map/ and is one tap away.
+The Hebrew counterpart is /he/; both share landing.css and landing.js.
 All copy is the owner's own: the question and "In brief" are from the closing
 chapter of the English text; the instrument descriptions are from its opening.
 -->
@@ -13,6 +14,9 @@ chapter of the English text; the instrument descriptions are from its opening.
 <title>POETIKS · פה־אתיקה · Iddo Naim, B.Arch thesis, Tel Aviv University</title>
 <meta name="description" content="POETIKS (פה־אתיקה) is a B.Arch thesis that takes memes seriously: can memes be used as design tools? Iddo Naim, Azrieli School of Architecture, Tel Aviv University, 2026.">
 <link rel="canonical" href="https://poetiks.iddonaim.com/">
+<link rel="alternate" hreflang="en" href="https://poetiks.iddonaim.com/">
+<link rel="alternate" hreflang="he" href="https://poetiks.iddonaim.com/he/">
+<link rel="alternate" hreflang="x-default" href="https://poetiks.iddonaim.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://poetiks.iddonaim.com/">
 <meta property="og:site_name" content="POETIKS · פה־אתיקה">
@@ -30,149 +34,7 @@ chapter of the English text; the instrument descriptions are from its opening.
 <link rel="stylesheet" href="/ask/widget.css">
 <!-- Vercel Web Analytics: cookieless page views; served only once Analytics is enabled for the project -->
 <script defer src="/_vercel/insights/script.js"></script>
-<style>
-:root{
-  --red:#d2232a;
-  --ink:#141414;
-  --paper:#f4f1ea;
-  --sticker:#ffffff;
-  --faded:#6f6a60;
-  --line:#d8d3c8;
-  --shadow:rgba(20,20,20,.85);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:'Arimo',Arial,sans-serif;font-size:17px;line-height:1.6;color:var(--ink);
-  background:var(--paper);-webkit-text-size-adjust:100%}
-@media (min-width:760px){body{font-size:18px}}
-a{color:inherit;text-decoration:underline;text-decoration-color:var(--red);
-  text-decoration-thickness:2px;text-underline-offset:3px}
-a:hover{color:var(--red)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.skip{position:absolute;left:12px;top:-80px;z-index:10;background:var(--sticker);
-  border:2px solid var(--ink);padding:8px 12px;font-weight:700;text-decoration:none}
-.skip:focus{top:12px}
-.wrap{max-width:72rem;margin:0 auto;padding-inline:20px}
-.hl{background:linear-gradient(transparent 62%,rgba(210,35,42,.4) 62%)}
-/* ---------- header ---------- */
-.bar{border-bottom:1.5px solid var(--line)}
-.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
-  gap:6px 20px;padding-block:14px}
-.bar .who{font-family:'Rubik',sans-serif;font-weight:900;font-size:18px;text-decoration:none;
-  letter-spacing:-.01em}
-.bar nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:2px 16px}
-.bar nav a{font-family:'Rubik',sans-serif;font-weight:700;font-size:15px;text-decoration:none;
-  display:inline-block;padding:4px 0;border-bottom:2px solid transparent}
-.bar nav a:hover{color:var(--ink);border-bottom-color:var(--red)}
-/* ---------- hero ---------- */
-.hero{display:grid;gap:clamp(30px,5vw,60px);align-items:center;
-  padding-block:clamp(28px,6vw,72px) clamp(40px,6vw,72px)}
-@media (min-width:960px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
-.wordmark{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;line-height:1}
-.wordmark .latin{font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(30px,6vw,46px);
-  letter-spacing:.3em;color:var(--red)}
-.wordmark .he{font-family:'Secular One',sans-serif;font-weight:400;font-size:clamp(28px,5.4vw,42px)}
-.q{font-family:'Rubik',sans-serif;font-weight:900;font-size:clamp(32px,5.6vw,54px);
-  line-height:1.06;letter-spacing:-.015em;margin-top:20px;text-wrap:balance}
-.by{margin-top:18px;max-width:32rem}
-.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.btn{display:inline-block;font-family:'Rubik',sans-serif;font-weight:700;font-size:16px;
-  line-height:1.2;text-decoration:none;color:var(--ink);background:var(--sticker);
-  border:2px solid var(--ink);padding:11px 16px;box-shadow:4px 4px 0 var(--shadow);
-  transition:transform .12s,box-shadow .12s}
-.btn:hover{color:var(--ink);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--shadow)}
-.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
-.btn.primary,.btn.primary:hover{background:var(--red);color:#fff}
-.btn.live,.btn.live:hover{background:var(--ink);color:#fff}
-.systems{margin-top:26px}
-.systems-label{font-family:'Rubik',sans-serif;font-weight:700;font-size:15px;color:var(--faded)}
-.systems .actions{margin-top:10px}
-/* ---------- the map ---------- */
-.map > a{display:block;position:relative;background:var(--sticker);border:2px solid var(--ink);
-  box-shadow:7px 8px 0 var(--shadow);transform:rotate(-1deg);text-decoration:none}
-.map img{display:block;width:100%;height:auto}
-.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.map path{fill:none;stroke:var(--red);stroke-linecap:round;stroke-linejoin:round}
-.map figcaption{margin-top:18px;font-size:15px;color:var(--faded)}
-.map figcaption a{color:var(--ink);font-weight:700}
-/* ---------- sections ---------- */
-.sec{border-top:1.5px solid var(--line);padding-block:clamp(40px,6vw,76px)}
-.sec h2{font-family:'Rubik',sans-serif;font-weight:900;font-size:clamp(26px,4vw,36px);
-  line-height:1.15;letter-spacing:-.01em;margin-bottom:20px}
-.lede{max-width:40rem;margin-bottom:24px}
-.text{max-width:40rem}
-.text p+p{margin-top:14px}
-.rq{margin-top:26px;border-left:4px solid var(--red);padding:2px 0 2px 18px;max-width:40rem}
-.rq p{font-weight:700;line-height:1.5}
-.rq cite{display:block;margin-top:8px;font-style:normal;font-size:15px;color:var(--faded)}
-.src{margin-top:18px;font-size:15px;color:var(--faded)}
-/* what changes */
-.three{list-style:none;display:grid;gap:22px;counter-reset:n}
-@media (min-width:760px){.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.three li{counter-increment:n;background:var(--sticker);border:2px solid var(--ink);
-  box-shadow:6px 7px 0 var(--shadow);padding:18px 20px 20px}
-.three li::before{content:counter(n);display:block;font-family:'Anton',sans-serif;font-size:34px;
-  line-height:1;color:var(--red);margin-bottom:10px}
-.three h3{font-family:'Rubik',sans-serif;font-weight:900;font-size:20px;line-height:1.2;margin-bottom:8px}
-.three p{font-size:16px}
-/* trailer */
-.trailer{display:grid;gap:30px;align-items:center}
-@media (min-width:760px){.trailer{grid-template-columns:minmax(0,1fr) auto}}
-.player{width:min(100%,320px);margin-inline:auto;background:var(--ink);border:2px solid var(--ink);
-  box-shadow:6px 7px 0 var(--shadow)}
-.player video{display:block;width:100%;aspect-ratio:9/16;max-height:78svh;object-fit:contain;
-  background:var(--ink)}
-.lang{display:flex;gap:10px;margin-top:20px}
-.lang button{font-family:'Rubik',sans-serif;font-weight:700;font-size:15px;min-width:5.5rem;
-  padding:8px 14px;color:var(--ink);background:var(--sticker);border:2px solid var(--ink);
-  box-shadow:3px 3px 0 var(--shadow);cursor:pointer}
-.lang button[aria-pressed="true"]{background:var(--red);color:#fff}
-/* read */
-.chapters{list-style:none;display:grid;gap:12px;max-width:52rem}
-@media (min-width:760px){.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.chapters a{display:flex;gap:14px;align-items:baseline;height:100%;padding:12px 16px;
-  background:var(--sticker);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--shadow);
-  text-decoration:none}
-.chapters a:hover{background:var(--red);color:#fff}
-.chapters .n{font-family:'Anton',sans-serif;font-size:24px;line-height:1;color:var(--red);min-width:1ch}
-.chapters a:hover .n,.chapters a:hover small{color:#fff}
-.chapters b{display:block;font-family:'Rubik',sans-serif;font-weight:700;line-height:1.25}
-.chapters small{display:block;font-size:14px;color:var(--faded);margin-top:2px}
-.more{margin-top:22px;max-width:44rem}
-/* try */
-.tools{display:grid;gap:24px}
-@media (min-width:700px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1100px){.tools{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.tool{display:flex;flex-direction:column;background:var(--sticker);border:2px solid var(--ink);
-  box-shadow:6px 7px 0 var(--shadow)}
-.tool .visual{display:block;flex:none;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;
-  border-bottom:2px solid var(--ink);background:var(--paper)}
-.tool .visual.ask{display:grid;place-items:center;background:var(--red);color:#fff;
-  font-family:'Anton',sans-serif;font-size:72px;line-height:1}
-.tool .body{display:flex;flex-direction:column;gap:10px;flex:1;padding:16px 18px 18px}
-.tool h3{font-family:'Rubik',sans-serif;font-weight:900;font-size:20px;line-height:1.2}
-.tool p{font-size:16px}
-.tool .go{margin-top:auto;display:flex;flex-wrap:wrap;gap:4px 16px;font-family:'Rubik',sans-serif;
-  font-weight:700;font-size:16px}
-.also{margin-top:28px;max-width:44rem}
-/* about */
-.about p+p{margin-top:10px}
-/* footer */
-.foot{border-top:1.5px solid var(--line)}
-.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;
-  padding-block:26px 44px;font-size:15px;color:var(--faded)}
-.foot a{color:var(--ink);font-weight:700}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .btn{transition:none}
-}
-@media print{
-  .bar nav,.actions,.player,.lang,dialog,.skip{display:none!important}
-  body{background:#fff;font-size:11pt}
-  .map a,.three li,.tool,.chapters a{box-shadow:none;transform:none}
-  .sec{break-inside:avoid-page}
-}
-</style>
+<link rel="stylesheet" href="/landing.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -187,7 +49,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
         <li><a href="/map/">Map</a></li>
         <li><a href="#ask" aria-haspopup="dialog">Ask</a></li>
         <li><a href="#about">About</a></li>
-        <li><a href="/map/" lang="he" hreflang="he">עברית</a></li>
+        <li><a href="/he/" lang="he" hreflang="he">עברית</a></li>
       </ul>
     </nav>
   </div>
@@ -346,7 +208,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
 <footer class="foot">
   <div class="wrap">
     <span>POETIKS · <span lang="he">פה־אתיקה</span> · Iddo Naim, 2026</span>
-    <span lang="he" dir="rtl">בעברית: <a href="/map/">המפה</a></span>
+    <span lang="he" dir="rtl">בעברית: <a href="/he/" hreflang="he">פה־אתיקה</a></span>
   </div>
 </footer>
 
@@ -368,27 +230,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
 </dialog>
 <script type="module" src="/ask/widget.mjs"></script>
 
-<script>
-(function(){
-  var video=document.getElementById('trailer-video');
-  var sources={
-    en:{src:'/assets/storytraileren.mp4',poster:'/assets/storytraileren-poster.jpg'},
-    he:{src:'/assets/storytrailerhe.mp4',poster:'/assets/storytrailerhe-poster.jpg'}
-  };
-  var buttons=document.querySelectorAll('.lang button');
-  buttons.forEach(function(button){
-    button.addEventListener('click',function(){
-      var s=sources[button.dataset.lang];
-      if(video.getAttribute('src')===s.src){return;}
-      var wasPlaying=!video.paused;
-      video.setAttribute('poster',s.poster);
-      video.setAttribute('src',s.src);
-      video.load();
-      buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b===button));});
-      if(wasPlaying){video.play().catch(function(){});}
-    });
-  });
-})();
-</script>
+<script src="/landing.js"></script>
 </body>
 </html>
