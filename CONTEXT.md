@@ -26,6 +26,7 @@ Other surfaces, from other repositories: the meme platform at memes.iddonaim.com
 - `https://poetiks.iddonaim.com/` has been sent in emails and letters. Its root must keep working.
 - The domain iddonaim.com is registered at Squarespace Domains and expires 2027-05-15. Auto-renew can't be checked from public records.
 - Hebrew captions on the hub are the owner's own text. Don't rewrite them without the owner's approval (see `_meta/DESIGN.md`).
+- The meme platform is called "מגחכים על העיר" in Hebrew and "Giggling at the City" in English, as in the main heading of its own home page, memes.iddonaim.com (owner's ruling, 2026-12-26). "גיחוך והגחה" and "Giggletecture", in that page's header, are the logo, not the name to use in text. Slide 7 of `/deck/` still says "לגחך על העיר" because the recorded narration does; change the text and the audio together.
 
 ## Audience
 
@@ -38,7 +39,7 @@ English-reading academic readers abroad come first; Hebrew stays one tap away. T
   - Web Analytics was switched on in the Vercel project on 2026-12-26. The script still returned 404 on the live site right after; it is expected to start with the next production deployment, so check `/_vercel/insights/script.js` after merging.
   - Owner's part: set the repository's About fields on GitHub (cloud sessions can't write repository settings): website https://poetiks.iddonaim.com (it still says cuboid-marketing.vercel.app), and the topics architecture, memes, thesis, computational-design, generative-design and humor.
 - **Phase 1: one domain and the new landing.** Started early, at the owner's request for a working English landing first.
-  - Done: the English landing at `/` and the map at `/map/` (PR #12); the long text and slides served from the domain at `/read/`, `/he/read/` and `/deck/`, with github.io redirecting to them (PR #13); buttons to Cuboid Studio and the meme platform on the landing's first screen (PR #15); the Hebrew landing at `/he/` (2026-12-26), with hreflang links between the two landings, and "עברית" on `/` now leading to it.
+  - Done: the English landing at `/` and the map at `/map/` (PR #12); the long text and slides served from the domain at `/read/`, `/he/read/` and `/deck/`, with github.io redirecting to them (PR #13); buttons to Cuboid Studio and the meme platform on the landing's first screen (PR #15); the Hebrew landing at `/he/` (2026-12-26), with hreflang links between the two landings, and "עברית" on `/` now leading to it (PR #17).
   - The owner approved the short Hebrew lines written for `/he/` and `/map/` on 2026-12-26.
   - Still to do: `/thesis/` with the PDF; whether cuboid-marketing.vercel.app should redirect (a 307) to the domain or keep serving the same site (it serves it today, which also keeps the shirt independent of the domain's renewal).
   - Design decisions wait until the site reaches a decent level (owner, 2026-12-03).
@@ -59,8 +60,6 @@ English-reading academic readers abroad come first; Hebrew stays one tap away. T
 
 - Licence. Suggested: CC BY-NC-ND 4.0 for text and images, MIT for code. Not decided, so no LICENSE file yet.
 - The thesis PDF for `/thesis/`, and an English abstract.
-- The meme platform's Hebrew name is settled: "מגחכים על העיר" (in the project's source of truth since 2026-07-23, confirmed by the owner on 2026-12-26). `/he/` and `/map/` use it. Two places still say "לגחך על העיר" and wait for the owner's go-ahead, because they are the owner's own text: the platform card in `/he/read/`, and slide 7 of `/deck/`, where the recorded narration says it too.
-- One English name for the meme platform: the map says "Giggling at the City", the long read says "Giggletecture".
 
 ## Where things are
 
