@@ -1,6 +1,6 @@
 # POETIKS web: working context
 
-Last updated 2026-12-26. Read this before changing anything in this repository, and update it as work lands.
+Last updated 2026-12-27. Read this before changing anything in this repository, and update it as work lands.
 
 ## What this repository serves
 
@@ -27,6 +27,8 @@ Other surfaces, from other repositories: the meme platform at memes.iddonaim.com
 - The domain iddonaim.com is registered at Squarespace Domains and expires 2027-05-15. Auto-renew can't be checked from public records.
 - Hebrew captions on the hub are the owner's own text. Don't rewrite them without the owner's approval (see `_meta/DESIGN.md`).
 - The meme platform is called "מגחכים על העיר" in Hebrew and "Giggling at the City" in English, as in the main heading of its own home page, memes.iddonaim.com (owner's ruling, 2026-12-26). "גיחוך והגחה" and "Giggletecture", in that page's header, are the logo, not the name to use in text. Slide 7 of `/deck/` still says "לגחך על העיר" because the recorded narration does; change the text and the audio together.
+- In English the cards are called "One cube, four cuts" (owner's ruling, 2026-12-27): the cubes are named by the rule that makes them, and seventy is only how many there are. The address stays `/seventy/`. The map drawing has "The Seventy" lettered into it, so the descriptions of that picture say so too.
+- The eight cutters are five spheres and three cylinders, as in Cuboid Studio (`MASTER_CUTTERS` in its `src/lib/cube/specifications.ts`). On the cards they are, in cutter order, S-01, S-02, S-03, S-04, C-01, C-02, C-03, S-05.
 
 ## Audience
 

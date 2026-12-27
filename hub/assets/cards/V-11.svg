@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 800" width="1080" height="800" fill="none" stroke-linecap="round" stroke-linejoin="round">
 <rect x="8" y="8" width="1063" height="783" stroke="#CDCDCD" stroke-width="2"/>
 <text x="44" y="80.2" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="56" font-weight="700" fill="#191919">V-11</text>
-<text x="44" y="131.7" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="30" font-weight="400" fill="#E33C2D" xml:space="preserve">S-01  S-02  C-01  C-04</text>
+<text x="44" y="131.7" font-family="DejaVu Sans Mono, Menlo, monospace" font-size="30" font-weight="400" fill="#E33C2D" xml:space="preserve">S-01  S-02  C-01  S-05</text>
 <polyline points="89.3,316.8 89.3,383.9 102.1,386.7 115.4,392.8 128.8,401.8 141.7,413.6 153.6,427.6 164.1,443.4 170.8,455.9 177.8,473.2 183.4,494.6 184.9,510.9 184.4,522.2 182.4,532.5 178.9,541.4 174.1,548.9 177.6,564.2 178.8,574.9 268,626.4" stroke="#191919" stroke-width="1.15"/>
 <polyline points="89.3,316.8 268,213.6 446.7,316.8" stroke="#191919" stroke-width="1.15"/>
 <polyline points="89.3,316.8 268,420" stroke="#191919" stroke-width="1.15"/>
