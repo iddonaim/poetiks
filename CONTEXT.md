@@ -1,6 +1,6 @@
 # POETIKS web: working context
 
-Last updated 2026-12-26. Read this before changing anything in this repository, and update it as work lands.
+Last updated 2026-12-31. Read this before changing anything in this repository, and update it as work lands.
 
 ## What this repository serves
 
@@ -49,6 +49,42 @@ English-reading academic readers abroad come first; Hebrew stays one tap away. T
   - Still to do: captions in both languages. On `/deck/`, axe-core (run on 2026-12-26) reports two findings that predate this work: the captions button's label doesn't match its accessible name (desktop), and there is no level-one heading (phone width).
 - **Phase 3: portfolio frame and citability.** A shared frame with iddonaim.com, About, CV and research pages, a Zenodo DOI and ORCID, citation tags on `/thesis/`.
 
+## The iddonaim.com root (started 2026-12-31)
+
+The root of iddonaim.com is to become the owner's hub: POETIKS, the portfolio, BIM and Revit work, teaching, and whatever is added later. It is a map built in three.js. POETIKS keeps its own site in `hub/`. Today the root is a Squarespace page that says it is under construction, with links to a password-protected "Revit Landscape" page and to the Adobe portfolio (iddonaim.myportfolio.com).
+
+The work runs in two stages, and the order is the point: the whole visit first, the map last. An earlier attempt was rejected because it started from screens.
+
+- **Stage 1: the journey. Drawn 2026-12-31, waiting for the owner's yes.** `_meta/home/journey.pdf` is the canvas (eight A4 segments of one strip); `_meta/home/journey.html` is its source and `node _meta/home/render.mjs` rebuilds it (the script fails if a sheet overflows). It holds eleven stops from the link in an application to a return visit, six crossings between the site and what is outside it, a proposal for the places on the map, and what is still needed from the owner.
+- **Stage 2: the frames. Not started; it needs the owner's yes on stage 1 first.** Agree on two to four touchpoints, then build them.
+
+Owner's answers of 2026-12-31:
+
+- Visitors: an academic abroad reading an application (the main line), a BIM or Revit client, a student from a Revit course, and an office hiring an architect.
+- "Work first" means the places are the work: the map opens with nothing in front of it, and each place is a real image or model of that work.
+- "Explain what I do and solve": leaning towards the range (architecture, BIM and Revit, teaching, research), to be judged on the canvas. What "solve" should say is open.
+- Leaving with something: a file to keep, something dated ahead, and a way to be told. All three.
+- Reaching the owner: email and a booking link. No phone number.
+
+Measured on 2026-12-31 (emulated Pixel 7, processor slowed four times, three.js 0.188 as one 760 KB file, twelve places with one image each):
+
+- A page that is only the 3D scene stays blank for 3.4 s on slow 4G and 2.2 s on fast 4G; all images are in at 12.6 s and 3.9 s.
+- A page that draws the places as a list first is readable at 0.2 s, but the scene then comes at 9.0 s on slow 4G, because the images and the library share the line. The loading order has to be designed.
+- Coming back with the files cached takes 0.2 s for the scene and 1.5 s for the images. The page is not restored as it was (headless Chromium), so a returning visitor finds the map on its opening view.
+- No POETIKS page links to iddonaim.com. A link back would be a change in `hub/`, which this work does not touch; it is the owner's decision.
+- Web Analytics had counted three visits by 2026-12-31, too few to say which devices visitors use.
+
+Not confirmed yet, so don't build on them: the five rulings carried over from the rejected attempt (the home page is about the owner and is not a POETIKS landing; student work is POETIKS, the Israeli Cinema Center and course work, each labelled; the whole Adobe portfolio is shown; current names only, with ArchQ and BuildHub off the site; teaching since 2018). Also open: the contact address and the booking link, what is inside BIM and Revit work and Teaching, what Revit Landscape is, which files a visitor can keep, and where sign-up addresses would be stored.
+
+Rules for stage 2:
+
+- Build in a new top-level folder, `home/`, and add `home` to the exclude list in `_config.yml`. Leave `hub/` alone: it is live, and draft PR #19 is open on its files.
+- Static files with no build step. Vendor three.js locally, as `hub/vendor` does for hls.
+- The places come from one data file. The map and a plain list are two views of it, and the list is what a visitor gets without WebGL, with reduced motion or with a screen reader. Adding a place is adding one entry.
+- Keep the hub's standard: axe-core, WCAG 2.2 AA, no violations.
+- The words on the site are the owner's. Where a frame needs text the owner hasn't given, leave the slot empty and mark it.
+- Nothing goes to production. iddonaim.com stays on Squarespace until the owner moves it. A phone-testable link may need a second Vercel project rooted at `home/`; the owner creates it.
+
 ## Live audit of 2026-12-03 (read-only, external agent)
 
 - No outside page links to any of these addresses, and search engines index none of the POETIKS pages.
@@ -65,6 +101,7 @@ English-reading academic readers abroad come first; Hebrew stays one tap away. T
 
 - `hub/`: the Vercel site. `hub/index.html` is the English landing and `hub/he/index.html` the Hebrew one; both use `hub/landing.css` and `hub/landing.js`, so a style change reaches both; `hub/map/` the annotated map; `hub/read/` and `hub/he/read/` the long text; `hub/deck/` the slides (with `script.json` and `audio/`); `hub/seventy/` the cards; `hub/media/`, `hub/slides/`, `hub/webfonts/` and `hub/vendor/hls.min.js` the long text's and slides' files. Fonts are embedded in `hub/fonts.css` as Hebrew and Latin subsets per face. The landing's copy is the owner's own, taken from the English long read (chapters 1 and 6) and the hub's English asides; the Hebrew landing's comes from the Hebrew long read (same chapters), the map and the cards page. Keep it that way.
 - `_meta/PRODUCT.md`, `_meta/DESIGN.md`: the hub's product brief and design system. They sit outside `hub/` so they aren't served.
+- `_meta/home/`: the journey canvas for the iddonaim.com root (`journey.pdf`, its source and its render script). Not served.
 - `index.html`, `en/`, `deck/index.html` at the root: GitHub Pages redirect stubs. `deck/make-audio.py` stays at the root (not served) and writes into `hub/deck/`.
 - `api/`, `lib/`, `test/`: Ask POETIKS. Answers cite a curated catalogue (`hub/ask/catalogue.json`), with a daily quota kept in Vercel Blob and a usage email to the owner.
 - `.github/workflows/narration.yml`: builds the slides' narration audio.
